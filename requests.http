@@ -1,0 +1,34 @@
+@host = http://localhost:5080
+
+### Health
+GET {{host}}/health
+
+### Create a short link (random code)
+# @name create
+POST {{host}}/api/links
+Content-Type: application/json
+
+{
+  "url": "https://example.com/a/very/long/path?with=query"
+}
+
+### Create a short link with a custom alias
+POST {{host}}/api/links
+Content-Type: application/json
+
+{
+  "url": "https://github.com/ouma1a",
+  "customAlias": "gh"
+}
+
+### Follow a short link (302 redirect, counts a click)
+GET {{host}}/{{create.response.body.code}}
+
+### Get analytics for a link
+GET {{host}}/api/links/{{create.response.body.code}}
+
+### List links
+GET {{host}}/api/links
+
+### Delete a link
+DELETE {{host}}/api/links/{{create.response.body.code}}
